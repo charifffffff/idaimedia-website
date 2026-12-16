@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aanmelden - Idai Media</title>
+<meta name="description" content="Een paar vragen zodat we jouw personal brand, je aanbod en je doelen scherp krijgen.">
+<meta property="og:title" content="Aanmelden - Idai Media">
+<meta property="og:description" content="Een paar vragen zodat we jouw personal brand, je aanbod en je doelen scherp krijgen.">
+<meta property="og:image" content="https://idaimedia.com/aanmelden/img/logo.png">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --card:#141414; --card-2:#1b1b1b; --line:rgba(255,255,255,.09);
+  --text:#fff; --muted:rgba(255,255,255,.58); --amber:#ffbf00; --red:#ff5a5a;
+  --r-sm:10px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:120ms; --dur:200ms; --dur-slow:320ms;
+  --hl:inset 0 1px 0 rgba(255,255,255,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Zwevende klantfoto's */
+.wolk{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 700ms var(--ease),filter 700ms var(--ease)}
+.wolk .f{position:absolute;margin:0;width:var(--s);aspect-ratio:var(--a,0.8);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px var(--line);
+  animation:zweef var(--t) var(--ease-in-out) var(--d) infinite alternate;opacity:0;transition:opacity 900ms var(--ease)}
+.wolk.klaar .f{opacity:1}
+.wolk .f img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05)}
+.wolk .f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.7))}
+.wolk .f figcaption{position:absolute;left:10px;bottom:9px;z-index:1;font-size:11px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.88);white-space:nowrap}
+.wolk .f.klein figcaption{font-size:10px;left:8px;bottom:7px}
+@keyframes zweef{
+  0%{transform:translate3d(0,0,0) rotate(var(--r0))}
+  100%{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}
+}
+.wolk::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.1) 100%)}
+body.vragen .wolk{opacity:.35;filter:blur(3px)}
+body.klaar-scherm .wolk{opacity:1;filter:none}
+.wolk-in{position:absolute;inset:-4%;transition:transform 900ms var(--ease)}
+
+/* Kop */
+.voortgang{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:5}
+.voortgang i{display:block;height:100%;width:0;background:var(--amber);transition:width var(--dur-slow) var(--ease)}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px);z-index:4}
+header img{height:22px;width:auto;opacity:.95}
+.teller{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;opacity:0;transition:opacity var(--dur) var(--ease)}
+body.vragen .teller{opacity:1}
+
+/* Schermen */
+main{position:relative;z-index:2;height:100dvh;display:grid;place-items:center;padding:96px clamp(20px,6vw,64px) 120px}
+.scherm{width:min(680px,100%);grid-area:1/1}
+.scherm[hidden]{display:none}
+.scherm.in{animation:in var(--dur-slow) var(--ease) both}
+.scherm.uit-op{animation:uitop 200ms var(--ease) both}
+.scherm.uit-neer{animation:uitneer 200ms var(--ease) both}
+.scherm.in-neer{animation:inneer var(--dur-slow) var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes inneer{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
+@keyframes uitop{to{opacity:0;transform:translateY(-24px)}}
+@keyframes uitneer{to{opacity:0;transform:translateY(24px)}}
+
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.kicker b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(26px,4.2vw,40px)}
+.licht{font-weight:400}
+.goud{font-weight:700;color:var(--text)}
+.lead{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--muted);margin-top:20px;max-width:34em}
+.hint{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+.veld{margin-top:32px;position:relative}
+.veld input,.veld textarea{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.18);
+  padding:10px 0 12px;font-size:clamp(20px,2.6vw,26px);font-weight:500;outline:none;border-radius:0;
+  transition:border-color var(--dur-fast) var(--ease)}
+.veld textarea{resize:none;min-height:56px;max-height:40vh;line-height:1.4;overflow-y:auto}
+.veld input::placeholder,.veld textarea::placeholder{color:rgba(255,255,255,.25)}
+.veld input:focus,.veld textarea:focus{border-color:var(--amber)}
+.veld.fout input,.veld.fout textarea{border-color:var(--red)}
+.foutmelding{min-height:22px;margin-top:10px;font-size:14px;color:var(--red)}
+.preview{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);min-height:22px}
+.preview a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+.preview a:hover{border-color:var(--amber)}
+
+.keuzes{display:grid;gap:12px;margin-top:32px}
+.keuze{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;padding:18px 20px;min-height:64px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--hl);cursor:pointer;
+  transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform 70ms var(--ease)}
+.keuze:hover{border-color:rgba(255,191,0,.45);background:var(--card-2)}
+.keuze:active{transform:scale(.985)}
+.keuze .k{flex:none;width:28px;height:28px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);transition:all var(--dur-fast) var(--ease)}
+.keuze strong{display:block;font-size:17px;font-weight:600}
+.keuze span.u{display:block;font-size:15px;color:var(--muted);margin-top:4px;line-height:1.45}
+.keuze[aria-checked="true"]{border-color:var(--amber);background:rgba(255,191,0,.07)}
+.keuze[aria-checked="true"] .k{background:var(--amber);border-color:var(--amber);color:#0a0a0a}
+
+.acties{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.knop{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:var(--r-pill);border:0;cursor:pointer;
+  background:#fff;color:#0a0a0a;font-weight:600;font-size:16px;
+  transition:background var(--dur-fast) var(--ease),transform 70ms var(--ease),box-shadow var(--dur) var(--ease)}
+.knop:hover{background:var(--amber);box-shadow:0 10px 30px -10px rgba(255,191,0,.5)}
+.knop:active{transform:scale(.97)}
+.knop svg{transition:transform var(--dur) var(--ease)}
+.knop:hover svg{transform:translateX(3px)}
+.knop[disabled]{opacity:.6;cursor:wait}
+.enter{font-size:13px;color:var(--muted)}
+.enter kbd{font-family:inherit;font-weight:600;color:var(--text)}
+.overslaan{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:transparent;transition:color var(--dur-fast) var(--ease),text-decoration-color var(--dur) var(--ease)}
+.overslaan:hover{color:var(--text);text-decoration-color:currentColor}
+
+/* Intro */
+.intro .rij{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.gezichten{display:flex}
+.gezichten img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-10px}
+.gezichten img:first-child{margin-left:0}
+.intro .klein{font-size:14px;color:var(--muted)}
+
+/* Navigatie onder */
+.nav{position:fixed;right:clamp(20px,4vw,48px);bottom:calc(24px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:4;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease)}
+body.vragen .nav{opacity:1;pointer-events:auto}
+.nav button{width:44px;height:44px;border-radius:var(--r-sm);background:var(--card);border:1px solid var(--line);box-shadow:var(--hl);display:grid;place-items:center;cursor:pointer;transition:background var(--dur-fast) var(--ease),transform 70ms var(--ease)}
+.nav button:hover{background:var(--card-2)}
+.nav button:active{transform:scale(.95)}
+.nav button[disabled]{opacity:.35;cursor:default}
+
+.honing{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.veld input:focus-visible,.veld textarea:focus-visible{outline:none}
+
+@media (max-width:640px){
+  .wolk .f{border-radius:var(--r-md)}
+  .wolk .f figcaption{font-size:9px;left:7px;bottom:6px}
+  main{place-items:start center;padding-top:110px}
+  .acties .knop{flex:1;justify-content:center}
+  .enter{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+}
+</style>
+</head>
+<body>
+<div class="voortgang" aria-hidden="true"><i></i></div>
+<header>
+  <a href="https://idaimedia.com/" aria-label="Idai Media, naar de homepage"><img src="img/logo.png" alt="Idai Media"></a>
+  <span class="teller" aria-live="polite"></span>
+</header>
+
+<div class="wolk" aria-hidden="true"><div class="wolk-in"></div></div>
+
+<main id="app">
+  <section class="scherm intro" data-id="intro">
+    <h1>Dank voor je interesse in <span class="licht">Idai Media</span>.</h1>
+    <p class="lead">Wij zijn een boutique agency. Voor onze done for you aanpak werken we met maximaal <strong class="goud">10 klanten</strong> tegelijk, zodat elke klant de hoogst mogelijke kwaliteit krijgt. Daarnaast bieden we ook consultancy.</p>
+    <p class="lead">Ben jij een gevestigd personal brand met de ambitie om naar het allerhoogste niveau te groeien? Dan zit je hier goed.</p>
+    <div class="acties">
+      <button class="knop" type="button" data-start>Vertel ons over jezelf
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="enter">druk op <kbd>Enter</kbd></span>
+    </div>
+    <div class="rij">
+      <div class="gezichten" aria-hidden="true"></div>
+      <span class="klein">Duurt ongeveer 4 minuten</span>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Vorige of volgende vraag">
+  <button type="button" data-terug aria-label="Vorige vraag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 10 4-4 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" data-verder aria-label="Volgende vraag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</nav>
+
+<form class="honing" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></form>
+
+<script>
+(() => {
+  // Formulier stuurt naar het klantportaal, dat er een lead van maakt in ClickUp (LEADS > PIPELINE).
+  const lokaal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const API = lokaal ? "http://localhost:3000/api/aanmelding" : "https://portaal.idaimedia.com/api/aanmelding";
+  const OPSLAG = "idai-aanmelding-v1";
+
+  // Klantfoto's voor de achtergrond. Nieuwe foto's: in img/ zetten en hier toevoegen.
+  // a = breedte/hoogte van de foto. "met-" = foto van Charif met de klant.
+  const FOTOS = [
+    { src: "met-michael", naam: "Michael Pilarczyk", a: 0.8 },
+    { src: "met-ivan-luc", naam: "Ivan van Eijsden", a: 1.5 },
+    { src: "simone-levie", naam: "Simone Levie", a: 1 },
+    { src: "met-mark", naam: "Mark Tigchelaar", a: 1.15 },
+    { src: "madelon-vos", naam: "Madelon Vos", a: 1 },
+    { src: "met-simone", naam: "Simone Levie", a: 1.35 },
+    { src: "met-robert", naam: "Robert Bridgeman", a: 1.37 },
+    { src: "met-ivan", naam: "Ivan van Eijsden", a: 0.8 },
+    { src: "shirley-verduin", naam: "Shirley Verduin", a: 1 },
+    { src: "michael-pilarczyk", naam: "Michael Pilarczyk", a: 1 },
+    { src: "ivan-van-eijsden", naam: "Ivan van Eijsden", a: 1 },
+    { src: "robert-bridgeman", naam: "Robert Bridgeman", a: 1 },
+  ];
+  const GEZICHTEN = ["simone-levie", "madelon-vos", "michael-pilarczyk", "robert-bridgeman", "shirley-verduin"];
+
+  const VRAGEN = [
+    { id: "voornaam", sectie: "Persoonlijke gegevens", vraag: "Om te beginnen: wat is je voornaam?", type: "text", verplicht: true, auto: "given-name", placeholder: "Je voornaam" },
+    { id: "achternaam", sectie: "Persoonlijke gegevens", vraag: "Leuk je te leren kennen, {naam}. En je achternaam?", type: "text", auto: "family-name", placeholder: "Je achternaam" },
+    { id: "email", sectie: "Persoonlijke gegevens", vraag: "Op welk e-mailadres kunnen we je bereiken?", type: "email", verplicht: true, auto: "email", placeholder: "naam@bedrijf.nl" },
+    { id: "telefoon", sectie: "Persoonlijke gegevens", vraag: "Wat is je telefoonnummer?", hint: "Niet verplicht, wel handig als we je even willen bellen.", type: "tel", auto: "tel", placeholder: "+31 6 ..." },
+    { id: "instagram", sectie: "Persoonlijke gegevens", vraag: "Wat is je Instagram?", hint: "Je @naam of de link naar je profiel.", type: "instagram", verplicht: true, placeholder: "@jouwnaam" },
+    { id: "youtube", sectie: "Persoonlijke gegevens", vraag: "Waar vinden we je op YouTube?", hint: "Nog geen kanaal? Sla deze vraag gerust over.", type: "url", placeholder: "youtube.com/@jouwkanaal" },
+    { id: "zoekt", sectie: "Jouw aanbod en doelen", vraag: "Waar ben je naar op zoek, {naam}?", type: "keuze", verplicht: true, opties: [
+      { v: "Done for you", t: "Done for you", u: "Jullie nemen mijn social media van A tot Z over." },
+      { v: "Consultancy", t: "Consultancy", u: "Ik wil strategie en sparring, en voer het zelf of met mijn team uit." },
+      { v: "Weet ik nog niet", t: "Weet ik nog niet", u: "Dat ontdek ik graag samen in een gesprek." },
+    ] },
+    { id: "doel", sectie: "Jouw aanbod en doelen", vraag: "Wat is het doel van jouw social media en personal brand?", type: "lang", placeholder: "Typ je antwoord hier" },
+    { id: "missie", sectie: "Jouw aanbod en doelen", vraag: "Welk bericht wil je graag met de wereld delen? Wat is jouw missie?", type: "lang", placeholder: "Typ je antwoord hier" },
+    { id: "aanbod", sectie: "Jouw aanbod en doelen", vraag: "Wat bied je precies aan?", hint: "Geef een kort overzicht van je diensten of producten.", type: "lang", placeholder: "Typ je antwoord hier" },
+    { id: "funnel", sectie: "Jouw aanbod en doelen", vraag: "Hoe ziet je huidige funnel eruit?", hint: "Heb je al een salesteam? En hoe komen klanten nu bij je binnen, van eerste kennismaking tot aankoop?", type: "lang", placeholder: "Typ je antwoord hier" },
+    { id: "uitdaging", sectie: "Jouw aanbod en doelen", vraag: "Wat is momenteel je grootste uitdaging met social media?", type: "lang", placeholder: "Typ je antwoord hier", laatste: true },
+  ];
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const app = $("#app");
+  const antwoorden = laad();
+  let stap = -1; // -1 = intro, VRAGEN.length = klaar
+  let bezig = false;
+
+  function laad() { try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch { return {}; } }
+  function bewaar() { try { localStorage.setItem(OPSLAG, JSON.stringify(antwoorden)); } catch {} }
+  const naam = () => (antwoorden.voornaam || "").trim().split(/\s+/)[0] || "";
+  const tekst = (s) => s.replace(/,? ?\{naam\}/g, (m) => (naam() ? m.replace("{naam}", esc(naam())) : "")).replace(/^Leuk je te leren kennen\. /, "");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- Achtergrond ----------
+  const PLEKKEN = [ // x%, y%, breedte px, draaiing (zelfde volgorde als FOTOS)
+    [5, 14, 180, -4], [68, 2, 250, 3], [83, 55, 140, -3], [72, 74, 230, 4],
+    [8, 50, 140, 3], [6, 76, 240, -3], [36, 5, 190, 2], [87, 24, 170, 3],
+    [46, 88, 130, -2], [26, 90, 120, 4], [60, 92, 110, -3],
+  ];
+  // Telefoon: alleen de foto's met klanten, boven en onder de tekst. 0 = niet tonen.
+  const PLEKKEN_MOBIEL = [
+    [44, 76, 115, 3], [50, 1, 170, 3], 0, 0,
+    0, [4, 72, 140, -3], [10, 89, 180, -2], [76, 72, 100, 4], 0, 0, 0,
+  ];
+  // Brede schermen: de foto's vullen de linker- en rechterkant naast de tekst, in zoveel kolommen als er ruimte is.
+  function brede(W, H) {
+    const tekst = Math.min(680, W * 0.88);
+    const g = (W - tekst) / 2 - 28; // ruimte per kant
+    if (g < 170) return null;
+    const kols = g >= 470 ? 2 : 1, rijen = kols === 2 ? 3 : 4;
+    const kolB = (g - 20) / kols, top0 = 84, rijH = (H - top0) / rijen;
+    const ox = W * 0.04, oy = H * 0.04; // .wolk-in steekt 4% uit (voor de muisbeweging)
+    const plekken = [];
+    for (let r = 0; r < rijen; r++)
+      for (const kant of [0, 1])
+        for (let k = 0; k < kols; k++) {
+          // binnenste kolom iets verspringen, zodat het geen raster wordt
+          const verspring = kols === 2 && k === (kant ? 0 : 1) ? rijH * 0.42 : 0;
+          plekken.push({ kant, x0: ox + (kant ? W - g + k * kolB : 20 + k * kolB), yc: oy + top0 + (r + 0.5) * rijH + verspring - (kols === 2 ? rijH * 0.2 : 0) });
+        }
+    return plekken.slice(0, FOTOS.length).map((p, i) => {
+      const foto = FOTOS[i];
+      let w = Math.min(kolB * 0.8, 290);
+      w = Math.min(w, rijH * 0.82 * foto.a);
+      const h = w / foto.a;
+      const jx = (Math.random() - 0.5) * kolB * 0.12, jy = (Math.random() - 0.5) * rijH * 0.12;
+      return { foto, i, left: p.x0 + (kolB - w) / 2 + jx, top: p.yc - h / 2 + jy, w, r: (i % 2 ? 1 : -1) * (2 + (i % 3)) };
+    });
+  }
+  function bouwWolk() {
+    const binnen = $(".wolk-in");
+    binnen.innerHTML = "";
+    const W = innerWidth, H = innerHeight;
+    const mobiel = matchMedia("(max-width:640px)").matches;
+    let lijst = mobiel ? null : brede(W, H);
+    if (!lijst) {
+      lijst = (mobiel ? PLEKKEN_MOBIEL : PLEKKEN).map((plek, i) => plek && plek[2] && FOTOS[i]
+        ? { foto: FOTOS[i], i, left: (plek[0] / 100) * W, top: (plek[1] / 100) * H, w: plek[2], r: plek[3], klein: !mobiel && i >= 8 }
+        : null).filter(Boolean);
+    }
+    lijst.forEach(({ foto, i, left, top, w, r, klein }) => {
+      const f = document.createElement("figure");
+      f.className = "f" + (klein || w < 135 ? " klein" : "");
+      const dx = (Math.random() * 30 - 15).toFixed(0), dy = (Math.random() * 40 - 20).toFixed(0);
+      f.style.cssText = `left:${left.toFixed(0)}px;top:${top.toFixed(0)}px;--s:${w.toFixed(0)}px;--a:${foto.a};--r0:${r}deg;--r1:${-r * 0.6}deg;--dx:${dx}px;--dy:${dy}px;--t:${11 + (i % 4) * 3}s;--d:-${i * 1.7}s`;
+      const img = new Image();
+      img.alt = ""; img.decoding = "async";
+      img.src = `img/${foto.src}.jpg`;
+      const naam = document.createElement("figcaption");
+      naam.textContent = foto.naam;
+      f.append(img, naam);
+      binnen.appendChild(f);
+    });
+  }
+  function wolk() {
+    const binnen = $(".wolk-in");
+    bouwWolk();
+    let t, breed = innerWidth;
+    addEventListener("resize", () => {
+      clearTimeout(t);
+      t = setTimeout(() => { if (Math.abs(innerWidth - breed) > 40) { breed = innerWidth; bouwWolk(); } }, 250);
+    });
+    requestAnimationFrame(() => setTimeout(() => $(".wolk").classList.add("klaar"), 60));
+    const g = $(".gezichten");
+    GEZICHTEN.forEach((n) => { const i = new Image(); i.src = `img/${n}.jpg`; i.alt = ""; g.appendChild(i); });
+    if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      addEventListener("pointermove", (e) => {
+        const x = (e.clientX / innerWidth - 0.5) * -18, y = (e.clientY / innerHeight - 0.5) * -18;
+        binnen.style.transform = `translate3d(${x}px,${y}px,0)`;
+      }, { passive: true });
+    }
+  }
+
+  // ---------- Schermen ----------
+  function vraagHTML(q, i) {
+    const nr = i + 1;
+    let veld = "";
+    if (q.type === "keuze") {
+      veld = `<div class="keuzes" role="radiogroup" aria-labelledby="v-${q.id}">${q.opties.map((o, k) =>
+        `<button type="button" class="keuze" role="radio" aria-checked="${antwoorden[q.id] === o.v}" data-v="${esc(o.v)}">
+          <span class="k">${"ABC"[k]}</span><span><strong>${esc(o.t)}</strong><span class="u">${esc(o.u)}</span></span></button>`).join("")}</div>`;
+    } else if (q.type === "lang") {
+      veld = `<div class="veld"><textarea id="i-${q.id}" rows="1" placeholder="${q.placeholder}" aria-labelledby="v-${q.id}" maxlength="4000">${esc(antwoorden[q.id] || "")}</textarea></div>`;
+    } else {
+      const t = { email: "email", tel: "tel", url: "url" }[q.type] || "text";
+      const im = { email: "email", tel: "tel", url: "url" }[q.type] || "text";
+      veld = `<div class="veld"><input id="i-${q.id}" type="${t}" inputmode="${im}" ${q.auto ? `autocomplete="${q.auto}"` : 'autocomplete="off"'} autocapitalize="${q.type === "text" ? "words" : "off"}" spellcheck="false" placeholder="${q.placeholder}" aria-labelledby="v-${q.id}" value="${esc(antwoorden[q.id] || "")}" maxlength="300"></div>`;
+    }
+    const enterTip = q.type === "lang" ? "<kbd>Shift</kbd> + <kbd>Enter</kbd> voor een nieuwe regel" : "druk op <kbd>Enter</kbd>";
+    const knop = q.laatste ? "Verstuur" : "OK";
+    return `<section class="scherm" data-id="${q.id}">
+      <p class="kicker"><b>${nr}</b> ${q.sectie}</p>
+      <h2 id="v-${q.id}">${tekst(q.vraag)}${q.verplicht ? '<span class="sr"> (verplicht)</span>' : ""}</h2>
+      ${q.hint ? `<p class="hint">${q.hint}</p>` : ""}
+      ${veld}
+      <p class="preview" aria-live="polite"></p>
+      <p class="foutmelding" role="alert"></p>
+      <div class="acties">
+        <button class="knop" type="button" data-ok>${knop}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        ${q.type !== "keuze" ? `<span class="enter">${enterTip}</span>` : ""}
+        ${!q.verplicht && !q.laatste ? `<button class="overslaan" type="button" data-overslaan>Overslaan</button>` : ""}
+      </div>
+    </section>`;
+  }
+
+  function klaarHTML() {
+    return `<section class="scherm" data-id="klaar">
+      <p class="kicker">Ontvangen</p>
+      <h1>Dank je${naam() ? ", " + esc(naam()) : ""}. <span class="licht">We gaan het lezen.</span></h1>
+      <p class="lead">We lezen elke aanmelding zelf. Past het, dan nemen we persoonlijk contact met je op.</p>
+      <div class="acties"><a class="knop" href="https://idaimedia.com/">Terug naar idaimedia.com</a></div>
+    </section>`;
+  }
+
+  function toon(nieuw, richting = 1) {
+    const oud = $(".scherm:not([hidden])", app);
+    const wissel = () => {
+      if (oud) oud.remove();
+      const html = nieuw === -1 ? null : nieuw >= VRAGEN.length ? klaarHTML() : vraagHTML(VRAGEN[nieuw], nieuw);
+      let el;
+      if (html) { app.insertAdjacentHTML("beforeend", html); el = app.lastElementChild; } else { el = introEl; app.appendChild(el); }
+      el.hidden = false;
+      el.classList.remove("in", "in-neer", "uit-op", "uit-neer");
+      void el.offsetWidth;
+      el.classList.add(richting > 0 ? "in" : "in-neer");
+      stap = nieuw;
+      document.body.classList.toggle("vragen", stap >= 0 && stap < VRAGEN.length);
+      document.body.classList.toggle("klaar-scherm", stap >= VRAGEN.length);
+      voortgang();
+      koppel(el);
+    };
+    if (oud) { oud.classList.add(richting > 0 ? "uit-op" : "uit-neer"); setTimeout(wissel, 180); } else wissel();
+  }
+
+  function voortgang() {
+    const binnen = Math.max(0, Math.min(stap, VRAGEN.length));
+    $(".voortgang i").style.width = `${(binnen / VRAGEN.length) * 100}%`;
+    $(".teller").textContent = stap >= 0 && stap < VRAGEN.length ? `${stap + 1} / ${VRAGEN.length}` : "";
+    $("[data-terug]").disabled = stap <= 0;
+  }
+
+  function koppel(el) {
+    const id = el.dataset.id;
+    if (id === "intro" || id === "klaar") { $("[data-start]", el)?.focus({ preventScroll: true }); return; }
+    const q = VRAGEN[stap];
+    const inp = $("input,textarea", el);
+    if (inp) {
+      const groei = () => { if (inp.tagName === "TEXTAREA") { inp.style.height = "auto"; inp.style.height = inp.scrollHeight + "px"; } };
+      groei();
+      inp.addEventListener("input", () => { antwoorden[q.id] = inp.value; bewaar(); groei(); fout(""); toonPreview(q, el); });
+      setTimeout(() => { inp.focus({ preventScroll: true }); const l = inp.value.length; try { inp.setSelectionRange(l, l); } catch {} }, 40);
+      toonPreview(q, el);
+    }
+    el.querySelectorAll(".keuze").forEach((b, k, alle) => {
+      b.addEventListener("click", () => {
+        antwoorden[q.id] = b.dataset.v; bewaar();
+        alle.forEach((x) => x.setAttribute("aria-checked", x === b));
+        fout("");
+        setTimeout(volgende, 320);
+      });
+    });
+    if (q.type === "keuze") setTimeout(() => ($(".keuze[aria-checked=true]", el) || $(".keuze", el)).focus({ preventScroll: true }), 40);
+    $("[data-ok]", el).addEventListener("click", volgende);
+    $("[data-overslaan]", el)?.addEventListener("click", () => { antwoorden[q.id] = ""; bewaar(); toon(stap + 1, 1); });
+  }
+
+  function igHandle(v) {
+    v = (v || "").trim();
+    const m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    const h = (m ? m[1] : v).replace(/^@/, "").replace(/\/$/, "");
+    return /^[A-Za-z0-9._]{1,30}$/.test(h) ? h : "";
+  }
+  function ytLink(v) {
+    v = (v || "").trim();
+    if (!v) return "";
+    if (/^@[\w.-]+$/.test(v)) return "https://www.youtube.com/" + v;
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    try { const u = new URL(v); return /(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(u.hostname) ? u.href : ""; } catch { return ""; }
+  }
+
+  function toonPreview(q, el) {
+    const p = $(".preview", el);
+    if (q.type === "instagram") {
+      const h = igHandle(antwoorden.instagram);
+      p.innerHTML = h ? `Gevonden: <a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">instagram.com/${h}</a>` : "";
+    } else if (q.type === "url") {
+      const l = ytLink(antwoorden.youtube);
+      p.innerHTML = l ? `Gevonden: <a href="${esc(l)}" target="_blank" rel="noopener">${esc(l.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : "";
+    }
+  }
+
+  function fout(msg) {
+    const el = $(".scherm:not([hidden])", app);
+    if (!el) return;
+    const f = $(".foutmelding", el); if (f) f.textContent = msg;
+    $(".veld", el)?.classList.toggle("fout", !!msg);
+  }
+
+  function controleer(q) {
+    const v = (antwoorden[q.id] || "").trim();
+    if (q.verplicht && !v) return q.type === "keuze" ? "Kies een van de opties." : "Deze vraag is verplicht.";
+    if (q.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Dit lijkt geen geldig e-mailadres.";
+    if (q.type === "instagram" && v && !igHandle(v)) return "Vul je @naam of de link naar je profiel in.";
+    if (q.type === "url" && v && !ytLink(v)) return "Vul een YouTube-link in, of sla deze vraag over.";
+    if (q.type === "tel" && v && v.replace(/\D/g, "").length < 8) return "Dit nummer lijkt te kort.";
+    return "";
+  }
+
+  function volgende() {
+    if (bezig) return;
+    if (stap === -1) return toon(eersteOpen(), 1);
+    if (stap >= VRAGEN.length) return;
+    const q = VRAGEN[stap];
+    const f = controleer(q);
+    if (f) return fout(f);
+    if (q.laatste) return verstuur();
+    toon(stap + 1, 1);
+  }
+  function eersteOpen() { return 0; }
+  function vorige() { if (stap > 0 && !bezig) toon(stap - 1, -1); }
+
+  async function verstuur() {
+    for (let i = 0; i < VRAGEN.length; i++) {
+      const f = controleer(VRAGEN[i]);
+      if (f) { toon(i, -1); setTimeout(() => fout(f), 400); return; }
+    }
+    bezig = true;
+    const knop = $(".scherm:not([hidden]) [data-ok]");
+    knop.disabled = true; knop.firstChild.textContent = "Versturen ";
+    const data = { ...antwoorden, instagram: igHandle(antwoorden.instagram), youtube: ytLink(antwoorden.youtube), website: $("#website").value, bron: document.referrer || "" };
+    try {
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(r.error || "Versturen is niet gelukt.");
+      try { localStorage.removeItem(OPSLAG); } catch {}
+      bezig = false;
+      toon(VRAGEN.length, 1);
+    } catch (e) {
+      bezig = false;
+      knop.disabled = false; knop.firstChild.textContent = "Verstuur ";
+      fout((e && e.message ? e.message : "Versturen is niet gelukt.") + " Probeer het nog een keer.");
+    }
+  }
+
+  // ---------- Toetsenbord ----------
+  addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    const inTextarea = e.target.tagName === "TEXTAREA";
+    if (e.key === "Enter" && !(inTextarea && e.shiftKey)) {
+      if (e.target.closest && e.target.closest(".overslaan,.nav,header a,.preview a")) return;
+      if (e.target.classList && e.target.classList.contains("keuze")) return; // knop zelf
+      e.preventDefault(); volgende(); return;
+    }
+    if (stap >= 0 && stap < VRAGEN.length && VRAGEN[stap].type === "keuze" && !e.metaKey && !e.ctrlKey) {
+      const k = "abc".indexOf(e.key.toLowerCase());
+      const knoppen = app.querySelectorAll(".scherm:not([hidden]) .keuze");
+      if (k >= 0 && knoppen[k]) { knoppen[k].click(); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const lijst = [...knoppen], i = lijst.indexOf(document.activeElement);
+        const n = lijst[(i + (e.key === "ArrowDown" ? 1 : -1) + lijst.length) % lijst.length];
+        n.focus(); e.preventDefault();
+      }
+    }
+  });
+
+  $("[data-terug]").addEventListener("click", vorige);
+  $("[data-verder]").addEventListener("click", volgende);
+  const introEl = $('[data-id="intro"]');
+  $("[data-start]", introEl).addEventListener("click", volgende);
+
+  wolk();
+  toon(-1);
+})();
+</script>
+</body>
+</html>
