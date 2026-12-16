@@ -195,13 +195,15 @@ body.vragen .nav{opacity:1;pointer-events:auto}
   const FOTOS = [
     { src: "met-michael", naam: "Michael Pilarczyk", a: 0.8 },
     { src: "met-ivan-luc", naam: "Ivan van Eijsden", a: 1.5 },
-    { src: "simone-levie", naam: "Simone Levie", a: 1 },
+    { src: "marga-teulings", naam: "Marga Teulings", a: 0.75 },
     { src: "met-mark", naam: "Mark Tigchelaar", a: 1.15 },
     { src: "madelon-vos", naam: "Madelon Vos", a: 1 },
     { src: "met-simone", naam: "Simone Levie", a: 1.35 },
     { src: "met-robert", naam: "Robert Bridgeman", a: 1.37 },
     { src: "met-ivan", naam: "Ivan van Eijsden", a: 0.8 },
+    { src: "meditation-moments", naam: "Meditation Moments", a: 1 },
     { src: "shirley-verduin", naam: "Shirley Verduin", a: 1 },
+    { src: "simone-levie", naam: "Simone Levie", a: 1 },
     { src: "michael-pilarczyk", naam: "Michael Pilarczyk", a: 1 },
     { src: "ivan-van-eijsden", naam: "Ivan van Eijsden", a: 1 },
     { src: "robert-bridgeman", naam: "Robert Bridgeman", a: 1 },
@@ -255,7 +257,7 @@ body.vragen .nav{opacity:1;pointer-events:auto}
     const tekst = Math.min(680, W * 0.88);
     const g = (W - tekst) / 2 - 28; // ruimte per kant
     if (g < 170) return null;
-    const kols = g >= 470 ? 2 : 1, rijen = kols === 2 ? 3 : 4;
+    const kols = g >= 470 ? 2 : 1, rijen = kols === 2 ? Math.min(4, Math.ceil(FOTOS.length / 4)) : 4;
     const kolB = (g - 20) / kols, top0 = 84, rijH = (H - top0) / rijen;
     const ox = W * 0.04, oy = H * 0.04; // .wolk-in steekt 4% uit (voor de muisbeweging)
     const plekken = [];
