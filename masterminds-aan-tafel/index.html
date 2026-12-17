@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masterminds aan tafel | Michael Pilarczyk</title>
+<meta name="description" content="Gesprekskaarten van Michael Pilarczyk. Leer van elkaar, met je zakenpartner, beste vriend, partner of familie.">
+<meta name="theme-color" content="#010101">
+<style>
+@font-face{font-family:"GSF";src:url(assets/gsf-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GSF";src:url(assets/gsf-550.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --zwart:#010101;--nacht:#0c0c0c;--creme:#F5F2EB;--papier:#F3EEE3;--goud:#F1BF42;--goud-diep:#C99A2E;
+  --grijs:rgba(245,242,235,.62);--lijn:rgba(245,242,235,.14);
+  --sym:url(assets/symbool.svg);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--zwart);color:var(--creme);font-family:"GSF",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+.wrap{width:100%;max-width:480px;margin:0 auto;padding:0 22px}
+main{flex:1}
+.scherm{display:none;padding:28px 0 40px;animation:in .5s ease both}
+.scherm.aan{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.02}
+h1{font-size:46px}
+h2{font-size:30px;margin-bottom:14px}
+.goud{color:var(--goud)}
+p{font-size:17px;line-height:1.55;color:var(--grijs)}
+p+p{margin-top:12px}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--goud);font-weight:600;margin-bottom:12px;display:block}
+.knop{display:block;width:100%;border:0;border-radius:999px;background:var(--goud);color:var(--zwart);font-weight:600;font-size:17px;padding:18px 24px;margin-top:26px;cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 30px rgba(241,191,66,.18)}
+.knop:active{transform:scale(.98)}
+.knop.licht{background:transparent;color:var(--creme);border:1px solid var(--lijn);margin-top:12px;box-shadow:none}
+
+/* ============ DE KAART ============ */
+.kaart{--b:250px;width:var(--b);aspect-ratio:5/7;border-radius:calc(var(--b)*.07);position:relative;flex:none}
+.kaart .vlak{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* voorkant */
+.voor{background:var(--papier);color:var(--zwart);
+  background-image:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(201,154,46,.10),transparent 60%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.voor:before{content:"";position:absolute;inset:calc(var(--b)*.045);border:1px solid rgba(1,1,1,.16);border-radius:calc(var(--b)*.04);pointer-events:none}
+.voor .hoek{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(var(--b)*.018);font-size:calc(var(--b)*.04);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(1,1,1,.55)}
+.voor .hoek i{width:calc(var(--b)*.07);height:calc(var(--b)*.07);background:var(--sym) center/contain no-repeat;display:block}
+.voor .hoek.lb{top:calc(var(--b)*.085);left:calc(var(--b)*.085)}
+.voor .hoek.ro{bottom:calc(var(--b)*.085);right:calc(var(--b)*.085);transform:rotate(180deg)}
+.voor .stapelnaam{position:absolute;top:calc(var(--b)*.095);left:0;right:0;text-align:center;font-size:calc(var(--b)*.042);letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--goud-diep)}
+.voor .vraag{position:absolute;inset:calc(var(--b)*.2) calc(var(--b)*.11);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:calc(var(--b)*.092)}
+.voor .merkje{position:absolute;bottom:calc(var(--b)*.2);left:0;right:0;text-align:center;font-size:calc(var(--b)*.034);letter-spacing:.2em;text-transform:uppercase;color:rgba(1,1,1,.38);font-weight:600}
+/* joker */
+.voor.joker{background:#0b0b0b;color:var(--creme);background-image:radial-gradient(90% 60% at 50% 0%,rgba(241,191,66,.16),transparent 70%)}
+.voor.joker:before{border-color:rgba(241,191,66,.55)}
+.voor.joker:after{content:"";position:absolute;inset:calc(var(--b)*.065);border:1px solid rgba(241,191,66,.22);border-radius:calc(var(--b)*.03);pointer-events:none}
+.voor.joker .hoek{color:var(--goud)}
+.voor.joker .stapelnaam{color:var(--goud)}
+.voor.joker .vraag{flex-direction:column;gap:calc(var(--b)*.05)}
+.voor.joker .zin{font-size:calc(var(--b)*.078);color:var(--goud);line-height:1.2}
+.voor.joker .vraag small{font-size:calc(var(--b)*.058);font-weight:500;color:var(--creme);line-height:1.3;letter-spacing:-.01em}
+.voor.joker .merkje{color:rgba(241,191,66,.6)}
+/* achterkant */
+.achter{background:#0b0b0b;
+  background-image:
+    radial-gradient(70% 50% at 50% 50%,rgba(241,191,66,.18),transparent 70%),
+    repeating-linear-gradient(45deg,rgba(241,191,66,.06) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,rgba(241,191,66,.06) 0 1px,transparent 1px 14px);
+  box-shadow:inset 0 0 0 1px rgba(241,191,66,.25)}
+.achter:before{content:"";position:absolute;inset:calc(var(--b)*.045);border:1.5px solid var(--goud);border-radius:calc(var(--b)*.04);opacity:.85}
+.achter:after{content:"";position:absolute;inset:calc(var(--b)*.07);border:1px solid rgba(241,191,66,.35);border-radius:calc(var(--b)*.028)}
+.achter .bloem{position:absolute;left:50%;top:46%;width:calc(var(--b)*.36);height:calc(var(--b)*.36);transform:translate(-50%,-50%);background:var(--sym) center/contain no-repeat;filter:drop-shadow(0 0 calc(var(--b)*.06) rgba(241,191,66,.35))}
+.achter .titel{position:absolute;left:0;right:0;bottom:calc(var(--b)*.15);text-align:center;color:var(--goud);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:calc(var(--b)*.042);line-height:1.6}
+.achter .titel b{display:block;color:var(--creme);letter-spacing:-.01em;text-transform:none;font-size:calc(var(--b)*.075)}
+/* omdraaien */
+.draai{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.draai .voor{transform:rotateY(180deg)}
+.kaart.open .draai{transform:rotateY(180deg)}
+.kaart .schaduw{position:absolute;inset:0;border-radius:inherit;box-shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
+
+/* ============ INTRO ============ */
+.hero{position:relative;margin:-28px -22px 0;height:min(46dvh,400px);overflow:hidden}
+.hero img.foto{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,1,1,.4) 0%,rgba(1,1,1,0) 28%,rgba(1,1,1,.15) 60%,#010101 100%)}
+.hero .merk{position:absolute;top:20px;left:22px;z-index:2;height:14px;opacity:.95}
+.waaier{position:relative;height:262px;margin:-160px auto 10px;z-index:3;display:flex;justify-content:center}
+.waaier .kaart{--b:118px;position:absolute;top:30px;left:50%;margin-left:-59px;transform-origin:50% 120%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.waaier .kaart .vlak{box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.waaier .k1{transform:rotate(-26deg) translate(-70px,22px);z-index:1}
+.waaier .k2{transform:rotate(-13deg) translate(-36px,6px);z-index:2}
+.waaier .k3{transform:rotate(0deg) translateY(-10px);z-index:3}
+.waaier .k4{transform:rotate(13deg) translate(36px,6px);z-index:2}
+.waaier .k5{transform:rotate(26deg) translate(70px,22px);z-index:1}
+.scherm.aan .waaier .kaart{animation:waaier-in .9s cubic-bezier(.2,.8,.2,1) both}
+.scherm.aan .waaier .k1{animation-delay:.05s}.scherm.aan .waaier .k2{animation-delay:.12s}.scherm.aan .waaier .k3{animation-delay:.19s}.scherm.aan .waaier .k4{animation-delay:.26s}.scherm.aan .waaier .k5{animation-delay:.33s}
+@keyframes waaier-in{from{transform:rotate(0) translateY(60px);opacity:0}}
+.intro-tekst{position:relative;z-index:2;text-align:center}
+.intro-tekst h1{margin-bottom:16px}
+.intro-tekst p{text-align:left}
+.stats{display:flex;justify-content:center;gap:18px;margin:4px 0 22px;font-size:13px;color:var(--grijs)}
+.stats b{color:var(--creme);font-weight:600}
+
+/* ============ POP-UP ============ */
+.popup{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.popup[hidden]{display:none}
+.popup-bg{position:absolute;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .25s ease both}
+.popup-doos{position:relative;width:100%;max-width:480px;max-height:94dvh;overflow:auto;background:#0d0d0d;border:1px solid var(--lijn);border-bottom:0;border-radius:26px 26px 0 0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));animation:op .4s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:560px){.popup{align-items:center}.popup-doos{border-radius:26px;border-bottom:1px solid var(--lijn)}}
+@keyframes fade{from{opacity:0}}
+@keyframes op{from{transform:translateY(40px);opacity:0}}
+.popup-doos h2{font-size:26px;margin-bottom:0;padding-right:30px}
+.sluit{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--lijn);background:transparent;color:var(--creme);font-size:22px;line-height:1;cursor:pointer}
+.keuzes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.keuze{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0}
+.keuze .kaart{--b:72px;width:100%;transition:transform .25s}
+.keuze .kaart .vlak{transition:box-shadow .25s}
+.keuze .achter .titel{display:none}
+.keuze .achter .bloem{width:42%;height:42%;top:50%}
+.keuze span{font-size:12px;color:var(--grijs);font-weight:500;text-align:center;line-height:1.2}
+.keuze.gekozen .kaart{transform:translateY(-6px)}
+.keuze.gekozen .kaart .vlak{box-shadow:0 0 0 2px var(--goud),0 12px 24px rgba(241,191,66,.25)}
+.keuze.gekozen span{color:var(--goud)}
+.popup-tekst{font-size:15px;margin-top:18px}
+.veld{margin-top:14px}
+.veld label{display:block;font-size:14px;color:var(--grijs);margin-bottom:7px}
+.veld input{width:100%;background:transparent;border:1px solid var(--lijn);border-radius:14px;padding:15px 16px;font-size:17px;color:var(--creme);outline:none}
+.veld input:focus{border-color:var(--goud)}
+.akkoord{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--grijs);line-height:1.45;cursor:pointer}
+.akkoord input{margin-top:3px;accent-color:var(--goud);width:18px;height:18px;flex:none}
+.fout{color:#ff8a7a;font-size:14px;margin-top:10px;min-height:20px}
+
+/* ============ REGELS ============ */
+.regels{list-style:none;counter-reset:r;margin-top:18px}
+.regels li{counter-increment:r;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--lijn);font-size:16px;line-height:1.5;color:var(--creme)}
+.regels li:before{content:counter(r);color:var(--goud);font-weight:600;min-width:14px}
+
+/* ============ RONDE ============ */
+.ronde-kop{text-align:center}
+.ronde-cijfer{font-size:120px;font-weight:600;line-height:.9;letter-spacing:-.04em;color:var(--goud);margin:6px 0 4px}
+.drie-stapels{display:flex;justify-content:center;gap:16px;margin:26px 0 8px}
+.mini-stapel{position:relative;width:78px;height:109px;opacity:.35;transition:opacity .3s}
+.mini-stapel.aan{opacity:1}
+.mini-stapel.klaar{opacity:.6}
+.mini-stapel .kaart{--b:78px;position:absolute;inset:0}
+.mini-stapel .kaart:nth-child(1){transform:translate(4px,4px) rotate(3deg)}
+.mini-stapel .kaart:nth-child(2){transform:translate(2px,2px) rotate(1.5deg)}
+.mini-stapel .achter .titel{display:none}
+.mini-stapel em{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--grijs)}
+.mini-stapel.klaar .vink{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--zwart);font-weight:700;font-size:22px;z-index:3}
+.mini-stapel.klaar .vink span{background:var(--goud);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#s-ronde p{text-align:center;margin-top:44px}
+
+/* ============ SPEL ============ */
+.spelkop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--grijs);margin-bottom:10px}
+.balk{height:3px;background:var(--lijn);border-radius:3px;overflow:hidden}
+.balk div{height:100%;background:var(--goud);width:0;transition:width .35s}
+.tafel{position:relative;height:min(64dvh,540px);margin-top:16px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.tafel:before{content:"";position:absolute;left:50%;top:52%;width:120%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(241,191,66,.10),transparent);pointer-events:none}
+.stapel-rest{position:absolute;left:50%;top:50%}
+.stapel-rest .kaart{position:absolute}
+.speelkaart{position:absolute;left:50%;top:50%;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
+.speelkaart.vlieg{transition:transform .38s cubic-bezier(.4,.1,.6,1),opacity .38s}
+.stempel{position:absolute;bottom:calc(var(--b)*.1);left:calc(var(--b)*.1);z-index:5;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zwart);background:var(--goud);padding:6px 10px;border-radius:999px;transform:rotate(-6deg) scale(.6);opacity:0;transition:all .25s cubic-bezier(.2,.8,.2,1)}
+.kaart.bewaard .stempel{opacity:1;transform:rotate(-6deg) scale(1)}
+.acties{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:8px}
+.acties button{border-radius:999px;padding:17px;font-weight:600;font-size:16px;cursor:pointer;border:1px solid var(--lijn);background:transparent;color:var(--creme);display:flex;align-items:center;justify-content:center;gap:8px}
+.acties .bewaar.aan{border-color:var(--goud);color:var(--goud)}
+.acties .verder{background:var(--goud);color:var(--zwart);border-color:var(--goud)}
+.hint{text-align:center;font-size:13px;color:var(--grijs);margin-top:12px}
+
+/* ============ EINDE ============ */
+#s-einde .kop{text-align:center}
+.lessen{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lessen .kaart{--b:150px;width:100%}
+.lessen .kaart .vlak{box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.lessen .voor .vraag{font-size:clamp(12px,3.6vw,15px);inset:22% 12%}
+.lessen .voor .stapelnaam{font-size:8.5px;top:9%}
+.lessen .voor .merkje,.lessen .voor .hoek{display:none}
+.lessen .voor.joker .zin{font-size:clamp(11px,3.2vw,13px)}
+.lessen .voor.joker .vraag small{font-size:clamp(10px,2.9vw,12px)}
+.leeg{font-size:15px;color:var(--grijs);margin-top:14px;text-align:center}
+
+/* ============ PROMO ============ */
+.promo{border-top:1px solid var(--lijn);margin-top:10px;padding:34px 0 calc(34px + env(safe-area-inset-bottom));background:radial-gradient(80% 40% at 50% 30%,rgba(241,191,66,.08),transparent 70%)}
+.promo .logo{height:26px;width:auto;display:block;margin-bottom:16px}
+.promo .telefoons{display:block;width:calc(100% + 20px);max-width:440px;height:auto;margin:6px -10px 22px}
+.promo h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.12;margin-bottom:10px}
+.promo ul{list-style:none;margin:16px 0 0;display:grid;gap:8px}
+.promo li{font-size:15px;color:var(--grijs);padding-left:18px;position:relative;line-height:1.45}
+.promo li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--goud)}
+.promo .klein{font-size:12px;color:rgba(245,242,235,.4);margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- intro -->
+<section class="scherm aan" id="s-intro">
+  <div class="hero">
+    <img class="merk" src="assets/woordmerk-wit.png" alt="Michael Pilarczyk">
+    <img class="foto" src="assets/michael-tafel.jpg" alt="Michael Pilarczyk aan tafel">
+  </div>
+  <div class="waaier" id="waaier"></div>
+  <div class="intro-tekst">
+    <span class="label">Gesprekskaarten van Michael</span>
+    <h1>Masterminds aan <span class="goud">tafel</span></h1>
+    <div class="stats"><span><b>21</b> kaarten</span><span><b>3</b> rondes</span><span><b>2</b> spelers</span></div>
+    <p>Mijn mentor Dan Peña zei ooit: ‘Show me your friends and I’ll tell you your future.’ En tussen mijn 20e en 40e heb ik veel mogen leren van mensen die al verder waren dan ik.</p>
+    <p>Iedereen om je heen weet iets wat jij nog niet weet. Met deze kaarten haal je dat boven tafel.</p>
+    <p>Pak iemand erbij die je dierbaar is. Je zakenpartner, je beste vriend, je partner of iemand uit je familie. Ga zitten, leg je telefoon tussen jullie in en neem de tijd.</p>
+    <button class="knop" id="open-popup">Ik doe mee</button>
+  </div>
+</section>
+
+<!-- regels -->
+<section class="scherm" id="s-regels">
+  <span class="label">Zo speel je het</span>
+  <h2>Leg je telefoon tussen jullie in</h2>
+  <ol class="regels">
+    <li>Om de beurt lees je een kaart voor en stel je de vraag aan de ander.</li>
+    <li>Luister. Geen advies, geen oordeel. Alleen doorvragen.</li>
+    <li>Daarna stelt de ander dezelfde vraag aan jou.</li>
+    <li>Raakt een antwoord je? Tik op "Bewaar". Die les krijg je straks in je mail.</li>
+    <li>Er zijn drie rondes: opwarmen, verdiepen en meenemen. Eén ronde per avond is ook goed.</li>
+  </ol>
+  <button class="knop" id="start">Naar ronde 1</button>
+</section>
+
+<!-- ronde -->
+<section class="scherm" id="s-ronde">
+  <div class="ronde-kop">
+    <span class="label" id="ronde-label">Ronde 1 van 3</span>
+    <div class="ronde-cijfer" id="ronde-cijfer">1</div>
+    <h2 id="ronde-titel">Opwarmen</h2>
+  </div>
+  <div class="drie-stapels" id="drie-stapels"></div>
+  <p id="ronde-tekst"></p>
+  <button class="knop" id="ronde-start">Trek de eerste kaart</button>
+  <button class="knop licht" id="ronde-stop" hidden>Stoppen voor vanavond</button>
+</section>
+
+<!-- spel -->
+<section class="scherm" id="s-spel">
+  <div class="spelkop"><span id="spel-ronde">Ronde 1 &middot; Opwarmen</span><span id="spel-teller">1 / 15</span></div>
+  <div class="balk"><div id="spel-balk"></div></div>
+  <div class="tafel" id="tafel"></div>
+  <div class="acties">
+    <button class="bewaar" id="bewaar">Bewaar</button>
+    <button class="verder" id="verder">Volgende kaart</button>
+  </div>
+  <div class="hint">Of swipe de kaart van tafel</div>
+</section>
+
+<!-- einde -->
+<section class="scherm" id="s-einde">
+  <div class="kop">
+    <span class="label">Klaar voor vanavond</span>
+    <h2>Jullie waren vanavond twee Masterminds aan <span class="goud">tafel</span></h2>
+    <p id="einde-tekst">Je bewaarde lessen liggen hieronder en komen ook in je mail.</p>
+  </div>
+  <div class="lessen" id="lessen"></div>
+  <button class="knop" id="delen">Speel het met iemand anders</button>
+  <button class="knop licht" id="opnieuw">Opnieuw beginnen</button>
+</section>
+
+</main>
+
+<!-- pop-up: met wie + mail (verplicht) -->
+<div class="popup" id="popup" hidden>
+  <div class="popup-bg" id="popup-bg"></div>
+  <form class="popup-doos" id="form" novalidate role="dialog" aria-modal="true" aria-labelledby="popup-titel">
+    <button type="button" class="sluit" id="sluit" aria-label="Sluiten">&times;</button>
+    <span class="label">Voordat je begint</span>
+    <h2 id="popup-titel">Met wie zit je aan tafel?</h2>
+    <div class="keuzes" id="keuzes"></div>
+    <p class="popup-tekst">Na het spelen krijg je de lessen die je bewaart in je mail.</p>
+    <div class="veld"><label for="naam">Je voornaam</label><input id="naam" name="naam" autocomplete="given-name" required></div>
+    <div class="veld"><label for="mail">Je e-mailadres</label><input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" required></div>
+    <label class="akkoord"><input type="checkbox" id="akkoord" required> <span>Ja, stuur mij mijn lessen en de mails van Michael. Uitschrijven kan altijd.</span></label>
+    <div class="fout" id="fout"></div>
+    <button class="knop" type="submit">Schud de kaarten</button>
+  </form>
+</div>
+
+<!-- vaste promo onderin -->
+<footer class="promo">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-licht.svg" alt="MasterMinds Academy">
+    <span class="label">De nieuwe Academy van Michael</span>
+    <img class="telefoons" src="assets/academy-telefoons.webp" alt="Een kijkje in de MasterMinds Academy op je mobiel" loading="lazy">
+    <h3>Elke dag een stap <span class="goud">verder</span></h3>
+    <p>Wil je hier verder in? In mijn nieuwe MasterMinds Academy krijg je elke dag een korte masterclass, met vragen en opdrachten die je helpen het echt toe te passen. Je leven verandert niet door wat je weet, maar door wat je ermee doet.</p>
+    <ul>
+      <li>4 programma's, samen 120+ masterclasses</li>
+      <li>Elke masterclass 6 tot 14 minuten, om naar te luisteren</li>
+      <li>Altijd binnen handbereik, op je mobiel</li>
+    </ul>
+    <a class="knop" href="https://masterminds.nl/" target="_blank" rel="noopener">Bekijk de MasterMinds Academy</a>
+    <div class="klein">Begin bij Persoonlijk Meesterschap: wie ben je, wat vind je belangrijk en welke richting kies je.</div>
+  </div>
+</footer>
+
+<script>
+const DATA = {"basis": {"Levenslessen": [{"r": 1, "q": "Wat is het beste advies dat je ooit hebt gekregen, en van wie?"}, {"r": 1, "q": "Welke les heb je op de harde manier geleerd, zodat ik dat niet hoef?"}, {"r": 2, "q": "Welk advies zou je je 20-jarige zelf geven?"}, {"r": 2, "q": "Welke fout heeft je uiteindelijk het meest opgeleverd?"}, {"r": 3, "q": "Welke les uit jouw leven wil je dat ik nooit vergeet?"}], "Wat jij weet": [{"r": 1, "q": "Waar ben jij beter in dan ik, en hoe doe je dat precies?"}, {"r": 1, "q": "Welk boek, gesprek of persoon heeft jouw denken het meest veranderd?"}, {"r": 2, "q": "Wat heb jij geleerd dat ze je op school nooit hebben verteld?"}, {"r": 2, "q": "Waar heb je zo veel ervaring in dat je het mij in vijf minuten kunt uitleggen?"}, {"r": 3, "q": "Als je mij één vaardigheid kon geven, welke zou dat zijn?"}], "Elkaar zien": [{"r": 1, "q": "Wat waardeer jij het meest aan mij?"}, {"r": 1, "q": "Op welk moment was je trots op mij?"}, {"r": 2, "q": "Wat zie jij in mij dat ik zelf nog niet zie?"}, {"r": 2, "q": "Waar ben ik volgens jou gegroeid in de tijd dat we elkaar kennen?"}, {"r": 3, "q": "Waarin wil je dat ik mezelf meer de ruimte geef?"}], "Groei en succes": [{"r": 1, "q": "Welke gewoonte heeft jouw leven het meest veranderd?"}, {"r": 1, "q": "Waar haal jij je motivatie vandaan op dagen dat het niet vanzelf gaat?"}, {"r": 2, "q": "Welke beslissing heeft jou het meest opgeleverd?"}, {"r": 2, "q": "Wat zou je doen als je wist dat het zou lukken?"}, {"r": 3, "q": "Welke gewoonte zou mijn leven volgens jou het meest veranderen?"}], "Rust en balans": [{"r": 1, "q": "Hoe kom jij tot rust als het druk is?"}, {"r": 1, "q": "Wanneer voel jij je het meest jezelf?"}, {"r": 2, "q": "Waar heb je geleerd nee tegen te zeggen, en wat leverde dat op?"}, {"r": 2, "q": "Wat geeft jou energie die de meeste mensen niet van je weten?"}, {"r": 3, "q": "Welk rustmoment kunnen we elke week samen inbouwen?"}], "Samen vooruit": [{"r": 1, "q": "Wat is onze mooiste herinnering samen?"}, {"r": 2, "q": "Wat kunnen wij van elkaar leren wat we nu nog laten liggen?"}, {"r": 3, "q": "Wat willen we over een jaar van elkaar geleerd hebben?"}, {"r": 3, "q": "Welke stap zet jij deze week, en hoe help ik je eraan te houden?"}, {"r": 3, "q": "Wanneer zitten we hier weer?"}]}, "relaties": {"zakenpartner": [{"r": 1, "q": "Waarom wilde je destijds met mij samenwerken?"}, {"r": 1, "q": "Welk moment in ons bedrijf ben je het meest trots op?"}, {"r": 2, "q": "Waar vul ik jou het beste aan, en waar jij mij?"}, {"r": 2, "q": "Welke beslissing van mij heb jij nooit helemaal begrepen?"}, {"r": 3, "q": "Waar staat ons bedrijf over drie jaar als alles meezit?"}, {"r": 3, "q": "Welke taak van jou mag ik overnemen, zodat jij doet waar je het beste in bent?"}], "vriend": [{"r": 1, "q": "Hoe weet je nog hoe wij vrienden werden?"}, {"r": 1, "q": "Wat is het grappigste wat we samen hebben meegemaakt?"}, {"r": 2, "q": "Bij welke keuze in mijn leven was je het liefst wat eerder bij geweest?"}, {"r": 2, "q": "Waar kan ik jou altijd voor bellen, ook midden in de nacht?"}, {"r": 3, "q": "Wat wil je dat ik eerlijk tegen je zeg als ik het zie?"}, {"r": 3, "q": "Welk avontuur gaan we dit jaar samen aan?"}], "partner": [{"r": 1, "q": "Wanneer wist jij dat ik het was?"}, {"r": 1, "q": "Wat is een klein ding dat ik doe waar jij blij van wordt?"}, {"r": 2, "q": "Wat zijn jouw drie belangrijkste waarden, en waar zie je ze terug in ons leven?"}, {"r": 2, "q": "Wat heb ik van jou geleerd zonder dat je het doorhad?"}, {"r": 3, "q": "Hoe ziet onze ideale gewone dinsdag eruit over vijf jaar?"}, {"r": 3, "q": "Waar wil je dat ik je dit jaar meer in steun?"}], "familie": [{"r": 1, "q": "Welk verhaal uit onze familie moet ik zeker doorvertellen?"}, {"r": 1, "q": "Wat is iets van vroeger thuis dat je nu pas waardeert?"}, {"r": 2, "q": "Welke eigenschap heb je van je ouders meegekregen waar je blij mee bent?"}, {"r": 2, "q": "Wat weet jij over ons gezin dat ik misschien niet weet?"}, {"r": 3, "q": "Welke traditie willen we samen houden of juist beginnen?"}, {"r": 3, "q": "Wat wil je dat de volgende generatie van jou meeneemt?"}]}, "jokers": [{"zin": "De kwaliteit van de vragen bepaalt de kwaliteit van je leven.", "q": "Welke vraag stel jij jezelf vaak, en welke betere vraag zou je jezelf kunnen stellen?"}, {"zin": "Zo word je het gemiddelde van de mensen met wie je het meeste omgaat.", "q": "Welke drie mensen hebben jou het meest gevormd, en wat nam je van ze over?"}, {"zin": "Omring jezelf met mensen die in je geloven, die eerlijk en oprecht tegen je zijn.", "q": "Wie gelooft er in jou, en weet die persoon dat?"}, {"zin": "Een mentor is iemand met ervaring, kennis en levenswijsheid.", "q": "Wie was jouw mentor, ook als die persoon dat zelf niet wist?"}, {"zin": "Door te leren van je fouten, krijg je meer ervaring en word je ergens beter in.", "q": "Welke fout zou je zo weer maken, omdat je er zo veel van leerde?"}, {"zin": "Ook in relaties kan het handig zijn om van elkaar te weten wat je persoonlijke waarden zijn.", "q": "Noem allebei je belangrijkste waarde. Waar lijken ze op elkaar, waar verschillen ze?"}, {"zin": "Succesvolle mensen doen vooral wat ze leuk vinden.", "q": "Waar zou je meer tijd aan willen besteden omdat je het gewoon heel leuk vindt?"}, {"zin": "Alle succesvolle mensen hebben een goede coach.", "q": "Op welk gebied zou jij een coach willen, en waarom juist daar?"}]};
+const RONDES = [
+  {titel:"Opwarmen", tekst:"Lichte vragen om op gang te komen. Neem de tijd voor de verhalen die erachter zitten.", jokers:2},
+  {titel:"Verdiepen", tekst:"Nu gaat het dieper. Luister goed, vraag door en laat stiltes gewoon even bestaan.", jokers:3},
+  {titel:"Meenemen", tekst:"De laatste ronde. Hier maken jullie samen afspraken over wat je meeneemt.", jokers:3}
+];
+const STAPELS = ["Levenslessen","Wat jij weet","Elkaar zien","Groei en succes","Rust en balans","Samen vooruit"];
+const RELATIES = [
+  {id:"zakenpartner",naam:"Zakenpartner",kort:"Zakenpartner"},
+  {id:"vriend",naam:"Vriendschap",kort:"Beste vriend"},
+  {id:"partner",naam:"Partner",kort:"Partner"},
+  {id:"familie",naam:"Familie",kort:"Familie"}
+];
+const REL_NAAM = Object.fromEntries(RELATIES.map(r=>[r.id,r.naam]));
+const ROMEINS = ["1","2","3"];
+const OPSLAG = "mat-v2";
+
+// Koppeling met het mailsysteem van Michael: zijn team vult deze functie in (bijv. een formulier-endpoint).
+async function stuurNaarMailsysteem(payload){ /* nog niet gekoppeld */ }
+
+let st = null;
+try { st = JSON.parse(localStorage.getItem(OPSLAG) || "null"); } catch(e) {}
+st = st || {naam:"",mail:"",rel:null,rondes:null,ronde:0,idx:0,bewaard:[]};
+const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify(st)); } catch(e) {} };
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- kaarten tekenen ---------- */
+function achterkant(){ return `<div class="vlak achter"><div class="bloem"></div><div class="titel">Masterminds<b>aan tafel</b></div></div>`; }
+function voorkant(c, rondeNr){
+  const r = ROMEINS[(rondeNr??0)] || "";
+  if(c.joker) return `<div class="vlak voor joker"><div class="hoek lb"><i></i>${r}</div><div class="stapelnaam">Joker van Michael</div><div class="vraag"><div class="zin">&ldquo;${esc(c.zin)}&rdquo;</div><small>${esc(c.q)}</small></div><div class="merkje">Michael Pilarczyk</div><div class="hoek ro"><i></i>${r}</div></div>`;
+  return `<div class="vlak voor"><div class="hoek lb"><i></i>${r}</div><div class="stapelnaam">${esc(c.soort)}</div><div class="vraag">${esc(c.q)}</div><div class="merkje">Masterminds aan tafel</div><div class="hoek ro"><i></i>${r}</div></div>`;
+}
+function kaartEl(html, extra=""){ const d=document.createElement("div"); d.className="kaart "+extra; d.innerHTML=html; return d; }
+function pasMaatAan(){ document.querySelectorAll(".keuze .kaart, .lessen .kaart").forEach(k=>{ if(k.offsetWidth) k.style.setProperty("--b", k.offsetWidth+"px"); }); }
+window.addEventListener("resize", pasMaatAan);
+
+/* ---------- intro: waaier ---------- */
+(function(){
+  const w=$("#waaier");
+  const voorbeelden=[
+    null,
+    {q:"Wat zie jij in mij dat ik zelf nog niet zie?",soort:"Elkaar zien"},
+    {joker:true,zin:"De kwaliteit van de vragen bepaalt de kwaliteit van je leven.",q:"Welke betere vraag kun je jezelf stellen?"},
+    {q:"Welke les heb je op de harde manier geleerd, zodat ik dat niet hoef?",soort:"Levenslessen"},
+    null
+  ];
+  voorbeelden.forEach((c,i)=>{ w.appendChild(kaartEl(c?voorkant(c,0):achterkant(), "k"+(i+1))); });
+})();
+
+/* ---------- navigatie ---------- */
+function toon(id){
+  document.querySelectorAll(".scherm").forEach(s=>s.classList.remove("aan"));
+  $("#"+id).classList.add("aan");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function schud(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// 7 kaarten per ronde: 4 uit verschillende stapels, 2 voor jullie relatie, 1 joker van Michael.
+// In ronde 3 is de laatste kaart altijd een "Samen vooruit"-kaart. Elk spel trekt een andere set.
+const PER_RONDE = 7;
+function maakRondes(rel){
+  const jokers = schud(DATA.jokers);
+  return [1,2,3].map((r,ri)=>{
+    const slot = r===3 ? schud(DATA.basis["Samen vooruit"].filter(c=>c.r===3)).slice(0,1).map(c=>({q:c.q,soort:"Samen vooruit"})) : [];
+    const stapels = schud(STAPELS.filter(n=>!(r===3 && n==="Samen vooruit")));
+    const nBasis = PER_RONDE - 3 - slot.length;
+    const basis = [];
+    for(const n of stapels){ if(basis.length>=nBasis) break; const opties=DATA.basis[n].filter(c=>c.r===r); if(opties.length){ const c=schud(opties)[0]; basis.push({q:c.q,soort:n}); } }
+    const relatie = schud(DATA.relaties[rel].filter(c=>c.r===r)).slice(0,2).map(c=>({q:c.q,soort:REL_NAAM[rel]}));
+    const k = schud(basis.concat(relatie));
+    const jk = jokers[ri];
+    k.splice(3,0,{joker:true,zin:jk.zin,q:jk.q,soort:"Joker van Michael"});
+    return k.concat(slot);
+  });
+}
+
+/* ---------- pop-up ---------- */
+let gekozen = null;
+(function(){
+  const k=$("#keuzes");
+  RELATIES.forEach(r=>{
+    const b=document.createElement("button"); b.type="button"; b.className="keuze"; b.dataset.rel=r.id;
+    b.appendChild(kaartEl(achterkant()));
+    const s=document.createElement("span"); s.textContent=r.kort; b.appendChild(s);
+    b.onclick=()=>{ gekozen=r.id; document.querySelectorAll(".keuze").forEach(x=>x.classList.toggle("gekozen",x===b)); if($("#fout").textContent.startsWith("Kies")) $("#fout").textContent=""; };
+    k.appendChild(b);
+  });
+})();
+function openPopup(){
+  $("#naam").value = st.naam || ""; $("#mail").value = st.mail || ""; $("#akkoord").checked = !!st.mail;
+  gekozen = null; document.querySelectorAll(".keuze").forEach(k=>k.classList.remove("gekozen"));
+  $("#fout").textContent = ""; $("#popup").hidden = false; document.body.style.overflow = "hidden"; pasMaatAan();
+}
+function sluitPopup(){ $("#popup").hidden = true; document.body.style.overflow = ""; }
+$("#open-popup").onclick = openPopup;
+$("#sluit").onclick = sluitPopup; $("#popup-bg").onclick = sluitPopup;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#popup").hidden) sluitPopup(); });
+$("#form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const naam=$("#naam").value.trim(), mail=$("#mail").value.trim(), ok=$("#akkoord").checked;
+  if(!gekozen){ $("#fout").textContent="Kies met wie je aan tafel zit."; return; }
+  if(!naam){ $("#fout").textContent="Vul je voornaam in."; $("#naam").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ $("#fout").textContent="Vul een geldig e-mailadres in."; $("#mail").focus(); return; }
+  if(!ok){ $("#fout").textContent="Vink het vakje aan, dan kunnen we je je lessen sturen."; return; }
+  $("#fout").textContent="";
+  st.naam=naam; st.mail=mail; st.rel=gekozen; st.rondes=maakRondes(gekozen); st.ronde=0; st.idx=0; st.bewaard=[]; bewaar();
+  stuurNaarMailsysteem({type:"aanmelding",naam,mail,relatie:gekozen,bron:"masterminds-aan-tafel"});
+  sluitPopup(); toon("s-regels");
+});
+
+$("#start").onclick=()=>rondeIntro();
+
+/* ---------- ronde-intro ---------- */
+function rondeIntro(){
+  const r=RONDES[st.ronde];
+  $("#ronde-label").textContent=`Ronde ${st.ronde+1} van 3`;
+  $("#ronde-cijfer").textContent=String(st.ronde+1);
+  $("#ronde-titel").textContent=r.titel;
+  $("#ronde-tekst").textContent=r.tekst;
+  const ds=$("#drie-stapels"); ds.innerHTML="";
+  RONDES.forEach((x,i)=>{
+    const m=document.createElement("div"); m.className="mini-stapel"+(i===st.ronde?" aan":"")+(i<st.ronde?" klaar":"");
+    for(let n=0;n<3;n++) m.appendChild(kaartEl(achterkant()));
+    if(i<st.ronde){ const v=document.createElement("div"); v.className="vink"; v.innerHTML="<span>&#10003;</span>"; m.appendChild(v); }
+    const em=document.createElement("em"); em.textContent=x.titel; m.appendChild(em);
+    ds.appendChild(m);
+  });
+  $("#ronde-start").textContent = st.ronde===0 ? "Trek de eerste kaart" : `Begin met ronde ${st.ronde+1}`;
+  $("#ronde-stop").hidden = st.ronde===0;
+  toon("s-ronde");
+}
+$("#ronde-start").onclick=()=>{ st.idx=0; bewaar(); toon("s-spel"); tekenTafel(true); };
+$("#ronde-stop").onclick=()=>einde();
+
+/* ---------- de tafel ---------- */
+function maat(){
+  const t=$("#tafel"); const h=t.clientHeight, w=t.clientWidth;
+  return Math.min(w*0.86, h*0.92*5/7, 360);
+}
+function tekenTafel(eerste){
+  const k=st.rondes[st.ronde], t=$("#tafel"); t.innerHTML="";
+  const b=maat(); const hgt=b*7/5;
+  // resterende stapel (achterkanten)
+  const rest=k.length-st.idx-1;
+  const r=document.createElement("div"); r.className="stapel-rest";
+  for(let i=Math.min(rest,4);i>=1;i--){
+    const c=kaartEl(achterkant()); c.style.setProperty("--b",b+"px");
+    c.style.transform=`translate(${-b/2 + i*3}px, ${-hgt/2 + i*4}px) rotate(${i*1.2}deg)`;
+    c.style.opacity=String(1 - i*0.12);
+    r.appendChild(c);
+  }
+  t.appendChild(r);
+  // speelkaart
+  const c=k[st.idx];
+  const el=document.createElement("div"); el.className="kaart speelkaart"+(isBewaard(c)?" bewaard":"");
+  el.style.setProperty("--b",b+"px");
+  el.style.transform=`translate(-50%,-50%)`;
+  el.innerHTML=`<div class="schaduw"></div><div class="draai">${achterkant()}${voorkant(c,st.ronde)}</div><div class="stempel">Bewaard</div>`;
+  t.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
+  $("#spel-ronde").innerHTML=`Ronde ${st.ronde+1} &middot; ${RONDES[st.ronde].titel}`;
+  $("#spel-teller").textContent=`${st.idx+1} / ${k.length}`;
+  $("#spel-balk").style.width=((st.idx+1)/k.length*100)+"%";
+  zetBewaarKnop(c);
+  sleep(el);
+}
+const isBewaard = c => st.bewaard.some(b=>b.q===c.q);
+function zetBewaarKnop(c){ const on=isBewaard(c); $("#bewaar").classList.toggle("aan",on); $("#bewaar").textContent= on?"Bewaard":"Bewaar"; }
+
+let bezig=false;
+function volgende(richting=1){
+  if(bezig) return; bezig=true;
+  const k=st.rondes[st.ronde], el=$("#tafel .speelkaart");
+  if(el){ el.classList.add("vlieg"); el.style.transform=`translate(calc(-50% + ${richting*130}vw), -40%) rotate(${richting*28}deg)`; el.style.opacity="0"; }
+  setTimeout(()=>{
+    bezig=false; st.idx++;
+    if(st.idx>=k.length){ st.ronde++; st.idx=0; bewaar(); if(st.ronde>=3){ einde(); } else { rondeIntro(); } return; }
+    bewaar(); tekenTafel();
+  },320);
+}
+$("#verder").onclick=()=>volgende(1);
+$("#bewaar").onclick=()=>{
+  const c=st.rondes[st.ronde][st.idx], i=st.bewaard.findIndex(b=>b.q===c.q);
+  if(i>=0) st.bewaard.splice(i,1); else st.bewaard.push({q:c.q,soort:c.soort,zin:c.zin||null,joker:!!c.joker,ronde:st.ronde});
+  bewaar();
+  $("#tafel .speelkaart").classList.toggle("bewaard", i<0);
+  zetBewaarKnop(c);
+};
+function sleep(el){
+  let x0=null,dx=0;
+  el.addEventListener("pointerdown",e=>{ if(bezig) return; el.setPointerCapture(e.pointerId); x0=e.clientX; dx=0; el.style.transition="none"; el.style.cursor="grabbing"; });
+  el.addEventListener("pointermove",e=>{ if(x0===null) return; dx=e.clientX-x0; el.style.transform=`translate(calc(-50% + ${dx}px), -50%) rotate(${dx/16}deg)`; });
+  const los=()=>{ if(x0===null) return; x0=null; el.style.cursor=""; if(Math.abs(dx)>90){ volgende(dx>0?1:-1); } else { el.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)"; el.style.transform="translate(-50%,-50%)"; } };
+  el.addEventListener("pointerup",los); el.addEventListener("pointercancel",los);
+}
+window.addEventListener("resize",()=>{ if($("#s-spel").classList.contains("aan")) tekenTafel(); });
+
+/* ---------- einde ---------- */
+function einde(){
+  const l=$("#lessen"); l.innerHTML="";
+  if(!st.bewaard.length){ l.style.display="block"; l.innerHTML=`<div class="leeg">Je hebt vanavond geen kaarten bewaard. Geen probleem, het gesprek zelf telt.</div>`; }
+  else { l.style.display=""; st.bewaard.forEach((b,i)=>{ const c=kaartEl(voorkant(b,b.ronde)); c.style.transform=`rotate(${(i%2?1:-1)*(1.5+(i%3))}deg)`; l.appendChild(c); }); }
+  $("#einde-tekst").textContent = st.naam ? `${st.naam}, je bewaarde lessen liggen hieronder en komen ook in je mail. Lees ze over een week nog eens terug.` : "Je bewaarde lessen liggen hieronder en komen ook in je mail.";
+  stuurNaarMailsysteem({type:"lessen",naam:st.naam,mail:st.mail,relatie:st.rel,lessen:st.bewaard});
+  toon("s-einde"); pasMaatAan();
+}
+$("#delen").onclick=async()=>{
+  const data={title:"Masterminds aan tafel",text:"Zullen we deze gesprekskaarten van Michael Pilarczyk samen spelen?",url:location.href.split("#")[0]};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(data.url); $("#delen").textContent="Link gekopieerd"; }catch(e){} }
+};
+$("#opnieuw").onclick=()=>{ st.rel=null; st.rondes=null; st.ronde=0; st.idx=0; st.bewaard=[]; bewaar(); toon("s-intro"); openPopup(); };
+
+// verder waar je was gebleven (mail blijft verplicht)
+if(st.mail && st.rondes && st.ronde<3){ rondeIntro(); }
+</script>
+</body>
+</html>
