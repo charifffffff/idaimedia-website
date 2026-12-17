@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herprogrammeer je mindset | Gratis e-book van Michael Pilarczyk</title>
+<meta name="description" content="Gratis e-book van Michael Pilarczyk: herprogrammeer je mindset in 7 stappen.">
+<meta name="theme-color" content="#010101">
+<style>
+@font-face{font-family:"GSF";src:url(assets/gsf-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GSF";src:url(assets/gsf-550.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--zwart:#010101;--creme:#F5F2EB;--goud:#F1BF42;--grijs:rgba(245,242,235,.66);--lijn:rgba(245,242,235,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--zwart);color:var(--creme);font-family:"GSF",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.03}
+.goud{color:var(--goud)}
+p{font-size:17px;line-height:1.6;color:var(--grijs)}
+.label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--goud);font-weight:600;margin-bottom:14px}
+.knop{display:block;width:100%;border:0;border-radius:999px;background:var(--goud);color:var(--zwart);font-weight:600;font-size:17px;padding:18px 24px;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 12px 34px rgba(241,191,66,.2);transition:transform .15s}
+.knop:active{transform:scale(.98)}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .naam{font-size:13px;letter-spacing:.18em;font-weight:600}
+.top .gratis{font-size:12px;letter-spacing:.14em;color:var(--goud);font-weight:600;border:1px solid rgba(241,191,66,.4);border-radius:999px;padding:7px 12px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:34px;padding:18px 0 60px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;gap:60px;padding:40px 0 90px}}
+.hero h1{font-size:clamp(42px,7vw,72px)}
+.hero .intro{margin-top:18px;max-width:520px}
+
+/* 3D boek */
+.boek-plek{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+.boek-plek:before{content:"";position:absolute;left:50%;top:55%;width:120%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(241,191,66,.20),transparent);pointer-events:none}
+.boek{position:relative;width:min(70vw,330px);aspect-ratio:3/4;transform-style:preserve-3d;transform:perspective(1400px) rotateY(-24deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);animation:zweef 6s ease-in-out infinite}
+.boek:hover{transform:perspective(1400px) rotateY(-12deg) rotateX(2deg)}
+@keyframes zweef{50%{translate:0 -8px}}
+.boek .voor{position:absolute;inset:0;border-radius:3px 7px 7px 3px;overflow:hidden;background:#111 url(assets/cover.webp) center/cover;box-shadow:inset 6px 0 10px -4px rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.08),0 40px 80px rgba(0,0,0,.7)}
+.boek .voor:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.14),transparent 30%,transparent 70%,rgba(255,255,255,.05))}
+.boek .bladen{position:absolute;top:1.5%;bottom:1.5%;right:-14px;width:16px;background:repeating-linear-gradient(90deg,#e9e4d8 0 1px,#cfc9bb 1px 2px);transform:rotateY(90deg) translateZ(-1px);transform-origin:left;border-radius:0 2px 2px 0}
+.boek .rug{position:absolute;top:0;bottom:0;left:0;width:22px;background:#0a0a0a;transform:rotateY(-90deg);transform-origin:left}
+
+/* formulier */
+.form{margin-top:28px;background:#0c0c0c;border:1px solid var(--lijn);border-radius:22px;padding:22px}
+.form h3{font-size:20px;margin-bottom:4px}
+.form .kl{font-size:14px;color:var(--grijs);margin-bottom:6px}
+.veld{margin-top:12px}
+.veld input{width:100%;background:transparent;border:1px solid var(--lijn);border-radius:14px;padding:15px 16px;font-size:17px;color:var(--creme);outline:none}
+.veld input::placeholder{color:rgba(245,242,235,.4)}
+.veld input:focus{border-color:var(--goud)}
+.akkoord{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:var(--grijs);line-height:1.45;cursor:pointer}
+.akkoord input{margin-top:2px;accent-color:var(--goud);width:18px;height:18px;flex:none}
+.fout{color:#ff8a7a;font-size:14px;margin-top:10px;min-height:20px}
+.form .knop{margin-top:6px}
+.bedankt{display:none;text-align:center}
+.bedankt.aan{display:block}
+.bedankt h3{font-size:26px;margin:6px 0 8px}
+.bedankt .knop{margin-top:18px}
+.bedankt .knop.licht{background:transparent;color:var(--creme);border:1px solid var(--lijn);box-shadow:none;margin-top:10px}
+
+/* bewijs */
+.bewijs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);padding:26px 0;text-align:center}
+.bewijs b{display:block;font-size:clamp(20px,5.4vw,34px);font-weight:600;letter-spacing:-.02em}
+.bewijs span{font-size:13px;color:var(--grijs);line-height:1.35;display:block;margin-top:4px}
+
+/* stappen */
+.sectie{padding:80px 0}
+.sectie h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+.stappen{list-style:none;display:grid;grid-template-columns:1fr;gap:12px;margin-top:34px}
+@media(min-width:760px){.stappen{grid-template-columns:1fr 1fr}}
+.stappen li{display:flex;gap:18px;align-items:flex-start;background:#0b0b0b;border:1px solid var(--lijn);border-radius:18px;padding:20px}
+.stappen .nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--goud);color:var(--zwart);font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center}
+.stappen h3{font-size:19px;margin-bottom:5px}
+.stappen p{font-size:15px;line-height:1.5}
+
+/* binnenkant */
+.binnen{display:flex;gap:10px;justify-content:center;margin-top:36px;padding:10px 0}
+.binnen img{width:min(27vw,250px);aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.binnen img:nth-child(1){transform:rotate(-4deg) translateY(10px)}
+.binnen img:nth-child(3){transform:rotate(4deg) translateY(10px)}
+
+/* quote */
+.quote{text-align:center;max-width:760px;margin:0 auto}
+.quote blockquote{font-size:clamp(26px,4.4vw,40px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.quote cite{display:block;font-style:normal;color:var(--goud);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
+
+/* over michael */
+.over{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:860px){.over{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.over img{width:100%;max-width:420px;border-radius:22px;display:block;margin:0 auto}
+
+.slot{text-align:center;max-width:620px;margin:0 auto}
+.slot .knop{max-width:420px;margin:26px auto 0}
+
+/* promo */
+.promo{border-top:1px solid var(--lijn);padding:56px 0 calc(56px + env(safe-area-inset-bottom));background:radial-gradient(70% 40% at 50% 30%,rgba(241,191,66,.08),transparent 70%)}
+.promo .in{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+@media(min-width:860px){.promo .in{grid-template-columns:1fr 1fr;gap:56px}}
+.promo .logo{height:28px;display:block;margin-bottom:18px}
+.promo h3{font-size:30px;margin-bottom:10px}
+.promo ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px}
+.promo li{font-size:15px;color:var(--grijs);padding-left:18px;position:relative;line-height:1.45}
+.promo li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--goud)}
+.promo img.tel{width:100%;max-width:480px;display:block;margin:0 auto}
+.promo .knop{max-width:360px}
+.voet{font-size:12px;color:rgba(245,242,235,.38);text-align:center;padding:20px 0 30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="naam">MICHAEL PILARCZYK</span><span class="gratis">GRATIS E-BOOK</span></div>
+
+  <section class="hero">
+    <div class="boek-plek">
+      <div class="boek"><div class="rug"></div><div class="voor"></div><div class="bladen"></div></div>
+    </div>
+    <div>
+      <span class="label">Gratis e-book</span>
+      <h1>Herprogrammeer je <span class="goud">mindset</span></h1>
+      <p class="intro">Je bent geprogrammeerd zonder dat je erom vroeg. Door je opvoeding, je omgeving en alles wat je hebt meegemaakt. In dit e-book laat ik je in 7 stappen zien hoe je het verleden loslaat, rust vindt in je hoofd en de update installeert die je verder brengt.</p>
+
+      <form class="form" id="form" novalidate>
+        <div id="formulier">
+          <h3>Stuur mij het e-book</h3>
+          <div class="kl">Je krijgt het direct in je mail.</div>
+          <div class="veld"><input id="naam" autocomplete="given-name" placeholder="Je voornaam" aria-label="Je voornaam"></div>
+          <div class="veld"><input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="Je e-mailadres"></div>
+          <label class="akkoord"><input type="checkbox" id="akkoord"><span>Ja, stuur mij het e-book en de mails van Michael. Uitschrijven kan altijd.</span></label>
+          <div class="fout" id="fout"></div>
+          <button class="knop" type="submit">Ja, stuur mij het e-book</button>
+        </div>
+        <div class="bedankt" id="bedankt">
+          <span class="label">Gelukt</span>
+          <h3 id="bedankt-titel">Je e-book staat klaar</h3>
+          <p>Het komt ook in je mail. Pak er een pen en een notitieboek bij: bij elke stap hoort een korte opdracht.</p>
+          <a class="knop" href="Herprogrammeer-je-mindset-Michael-Pilarczyk.pdf" download>Download het e-book</a>
+          <a class="knop licht" href="https://masterminds.nl/" target="_blank" rel="noopener">Bekijk de MasterMinds Academy</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="bewijs">
+    <div><b>350.000+</b><span>exemplaren Master Your Mindset verkocht</span></div>
+    <div><b>825.000+</b><span>boeken in totaal</span></div>
+    <div><b>15 miljoen</b><span>keer naar de podcast geluisterd</span></div>
+  </div>
+
+  <section class="sectie">
+    <span class="label">Wat je ontdekt</span>
+    <h2>7 stappen naar een nieuwe <span class="goud">mindset</span></h2>
+    <p>Elke stap is kort, met een opdracht die je direct kan doen. Lezen is mooi, maar het verschil maak je door het te doen.</p>
+    <ol class="stappen">
+      <li><span class="nr">1</span><div><h3>Gooi je ankers los</h3><p>Welk verleden sleep jij nog mee, en welk klein ding houdt je tegen?</p></div></li>
+      <li><span class="nr">2</span><div><h3>Feit of gedachte?</h3><p>Waarom de meeste onrust een verhaal in je hoofd is.</p></div></li>
+      <li><span class="nr">3</span><div><h3>Kies wat je rust geeft</h3><p>Weten is niet genoeg. Zo maak je het concreet.</p></div></li>
+      <li><span class="nr">4</span><div><h3>Laat de mening van anderen los</h3><p>Wat je niet controleert, laat je gaan. En kritiek wordt een cadeau.</p></div></li>
+      <li><span class="nr">5</span><div><h3>De rust tussen twee gedachten</h3><p>Drie minuten per dag om je hoofd op te ruimen.</p></div></li>
+      <li><span class="nr">6</span><div><h3>Kies wie jou programmeert</h3><p>Show me your friends and I'll tell you your future.</p></div></li>
+      <li><span class="nr">7</span><div><h3>Installeer je update</h3><p>Schrijf je nieuwe instructies en zet ze 30 dagen vast.</p></div></li>
+    </ol>
+    <div class="binnen">
+      <img src="assets/pag7-07.webp" alt="Pagina uit het e-book: Gooi je ankers los" loading="lazy">
+      <img src="assets/pag13-13.webp" alt="Pagina uit het e-book: Laat de mening van anderen los" loading="lazy">
+      <img src="assets/pag21-21.webp" alt="Pagina uit het e-book: samenvatting" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sectie quote">
+    <blockquote>&lsquo;De grenzen van je overtuigingen zijn de grenzen van je <span class="goud">mogelijkheden</span>.&rsquo;</blockquote>
+    <cite>Michael Pilarczyk</cite>
+  </section>
+
+  <section class="sectie slot">
+    <span class="label">Klaar voor je update?</span>
+    <h2>Begin vandaag met <span class="goud">stap 1</span></h2>
+    <p>Het e-book is gratis. Vul je naam en mail in en je hebt het direct.</p>
+    <a class="knop" href="#form" id="naar-form">Stuur mij het e-book</a>
+  </section>
+</div>
+
+<footer class="promo">
+  <div class="wrap in">
+    <div>
+      <img class="logo" src="assets/logo-licht.svg" alt="MasterMinds Academy">
+      <span class="label">De nieuwe Academy van Michael</span>
+      <h3>Elke dag een stap <span class="goud">verder</span></h3>
+      <p>Wil je hier verder in? In mijn nieuwe MasterMinds Academy krijg je elke dag een korte masterclass, met vragen en opdrachten die je helpen het echt toe te passen.</p>
+      <ul>
+        <li>4 programma's, samen 120+ masterclasses</li>
+        <li>Elke masterclass 6 tot 14 minuten, om naar te luisteren</li>
+        <li>Altijd binnen handbereik, op je mobiel</li>
+      </ul>
+      <a class="knop" href="https://masterminds.nl/" target="_blank" rel="noopener">Bekijk de MasterMinds Academy</a>
+    </div>
+    <img class="tel" src="assets/academy-telefoons.webp" alt="Een kijkje in de MasterMinds Academy op je mobiel" loading="lazy">
+  </div>
+  <div class="voet">&copy; Michael Pilarczyk</div>
+</footer>
+
+<script>
+// Koppeling met het mailsysteem van Michael: zijn team vult deze functie in.
+async function stuurNaarMailsysteem(payload){ /* nog niet gekoppeld */ }
+const $=s=>document.querySelector(s);
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const naam=$("#naam").value.trim(), mail=$("#mail").value.trim();
+  if(!naam){ $("#fout").textContent="Vul je voornaam in."; $("#naam").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ $("#fout").textContent="Vul een geldig e-mailadres in."; $("#mail").focus(); return; }
+  if(!$("#akkoord").checked){ $("#fout").textContent="Vink het vakje aan, dan kunnen we je het e-book sturen."; return; }
+  stuurNaarMailsysteem({type:"aanmelding",naam,mail,bron:"ebook-herprogrammeer"});
+  $("#formulier").style.display="none";
+  $("#bedankt-titel").textContent=`${naam}, je e-book staat klaar`;
+  $("#bedankt").classList.add("aan");
+});
+$("#naar-form").addEventListener("click",e=>{ e.preventDefault(); $("#form").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("#naam").focus(),500); });
+</script>
+</body>
+</html>
