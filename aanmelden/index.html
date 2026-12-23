@@ -101,6 +101,8 @@ h2{font-size:clamp(26px,4.2vw,40px)}
 .keuze{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;padding:18px 20px;min-height:64px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--hl);cursor:pointer;
   transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),transform 70ms var(--ease)}
+.keuzes.kort{gap:8px;margin-top:24px}
+.keuzes.kort .keuze{padding:10px 16px;min-height:50px;align-items:center}
 .keuze:hover{border-color:rgba(255,191,0,.45);background:var(--card-2)}
 .keuze:active{transform:scale(.985)}
 .keuze .k{flex:none;width:28px;height:28px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);transition:all var(--dur-fast) var(--ease)}
@@ -231,6 +233,13 @@ body.vragen .nav{opacity:1;pointer-events:auto}
     { id: "doel", sectie: "Jouw aanbod en doelen", vraag: "Wat is het doel van jouw social media en personal brand?", type: "lang", placeholder: "Typ je antwoord hier" },
     { id: "missie", sectie: "Jouw aanbod en doelen", vraag: "Welk bericht wil je graag met de wereld delen? Wat is jouw missie?", type: "lang", placeholder: "Typ je antwoord hier" },
     { id: "aanbod", sectie: "Jouw aanbod en doelen", vraag: "Wat bied je precies aan?", hint: "Geef een kort overzicht van je diensten of producten.", type: "lang", placeholder: "Typ je antwoord hier" },
+    { id: "omzet", sectie: "Jouw aanbod en doelen", vraag: "Wat is ongeveer de jaaromzet van je bedrijf?", hint: "Een schatting is genoeg. Zo weten we welke aanpak bij je past.", type: "keuze", verplicht: true, opties: [
+      { v: "Tot €250K", t: "Tot €250K" },
+      { v: "€250K tot €500K", t: "€250K tot €500K" },
+      { v: "€500K tot €1 miljoen", t: "€500K tot €1 miljoen" },
+      { v: "Meer dan €1 miljoen", t: "Meer dan €1 miljoen" },
+      { v: "Zeg ik liever niet", t: "Zeg ik liever niet" },
+    ] },
     { id: "funnel", sectie: "Jouw aanbod en doelen", vraag: "Hoe ziet je huidige funnel eruit?", hint: "Heb je al een salesteam? En hoe komen klanten nu bij je binnen, van eerste kennismaking tot aankoop?", type: "lang", placeholder: "Typ je antwoord hier" },
     { id: "uitdaging", sectie: "Jouw aanbod en doelen", vraag: "Wat is momenteel je grootste uitdaging met social media?", type: "lang", placeholder: "Typ je antwoord hier", laatste: true },
   ];
@@ -332,9 +341,9 @@ body.vragen .nav{opacity:1;pointer-events:auto}
     const nr = i + 1;
     let veld = "";
     if (q.type === "keuze") {
-      veld = `<div class="keuzes" role="radiogroup" aria-labelledby="v-${q.id}">${q.opties.map((o, k) =>
+      veld = `<div class="keuzes${q.opties.some((o) => o.u) ? "" : " kort"}" role="radiogroup" aria-labelledby="v-${q.id}">${q.opties.map((o, k) =>
         `<button type="button" class="keuze" role="radio" aria-checked="${antwoorden[q.id] === o.v}" data-v="${esc(o.v)}">
-          <span class="k">${"ABC"[k]}</span><span><strong>${esc(o.t)}</strong><span class="u">${esc(o.u)}</span></span></button>`).join("")}</div>`;
+          <span class="k">${"ABCDE"[k]}</span><span><strong>${esc(o.t)}</strong>${o.u ? `<span class="u">${esc(o.u)}</span>` : ""}</span></button>`).join("")}</div>`;
     } else if (q.type === "lang") {
       veld = `<div class="veld"><textarea id="i-${q.id}" rows="1" placeholder="${q.placeholder}" aria-labelledby="v-${q.id}" maxlength="4000">${esc(antwoorden[q.id] || "")}</textarea></div>`;
     } else {
@@ -485,7 +494,9 @@ body.vragen .nav{opacity:1;pointer-events:auto}
     bezig = true;
     const knop = $(".scherm:not([hidden]) [data-ok]");
     knop.disabled = true; knop.firstChild.textContent = "Versturen ";
-    const data = { ...antwoorden, instagram: igHandle(antwoorden.instagram), youtube: ytLink(antwoorden.youtube), website: $("#website").value, bron: document.referrer || "" };
+    // De omzet gaat mee bovenaan het aanbod, zodat hij in de ClickUp-lead staat zonder aanpassing aan het portaal.
+    const aanbod = `**Jaaromzet:** ${antwoorden.omzet}\n\n${(antwoorden.aanbod || "").trim() || "_niet ingevuld_"}`;
+    const data = { ...antwoorden, aanbod, instagram: igHandle(antwoorden.instagram), youtube: ytLink(antwoorden.youtube), website: $("#website").value, bron: document.referrer || "" };
     try {
       const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const r = await res.json().catch(() => ({}));
@@ -510,7 +521,7 @@ body.vragen .nav{opacity:1;pointer-events:auto}
       e.preventDefault(); volgende(); return;
     }
     if (stap >= 0 && stap < VRAGEN.length && VRAGEN[stap].type === "keuze" && !e.metaKey && !e.ctrlKey) {
-      const k = "abc".indexOf(e.key.toLowerCase());
+      const k = "abcde".indexOf(e.key.toLowerCase());
       const knoppen = app.querySelectorAll(".scherm:not([hidden]) .keuze");
       if (k >= 0 && knoppen[k]) { knoppen[k].click(); }
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
