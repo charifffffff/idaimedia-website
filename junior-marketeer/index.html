@@ -229,8 +229,7 @@ body.vragen .nav{opacity:1;pointer-events:auto}
       { v: "Later", t: "Later" } ] },
     { id: "uren", kort: "Beschikbaarheid", vraag: "Hoeveel uur per week heb je, en op welke dagen?", type: "lang", verplicht: true, placeholder: "Bijvoorbeeld 12 uur, verdeeld over ma, wo en vr" },
     { id: "tarief", kort: "Tarief en KVK", vraag: "Wat is je uurtarief?", hint: "Zet erbij of je een KVK-nummer hebt en kunt factureren.", type: "lang", verplicht: true, placeholder: L },
-    { id: "waarom", kort: "Waarom", vraag: "Waarom wil je dit doen?", hint: "Vertel ook wat je bij ons wilt leren.", type: "lang", verplicht: true, placeholder: L },
-    { id: "video", vraag: "Wil je jezelf kort voorstellen op video?", hint: "Niet verplicht. Plak een link naar een filmpje van maximaal 60 seconden, bijvoorbeeld een Loom.", type: "url", placeholder: "loom.com/share/...", laatste: true },
+    { id: "waarom", kort: "Waarom", vraag: "Waarom wil je dit doen?", hint: "Vertel ook wat je bij ons wilt leren.", type: "lang", verplicht: true, placeholder: L, laatste: true },
   ];
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -460,9 +459,15 @@ body.vragen .nav{opacity:1;pointer-events:auto}
     const knop = $(".scherm:not([hidden]) [data-ok]");
     knop.disabled = true; knop.firstChild.textContent = "Versturen ";
     const bericht = [`Vacature: ${ROL}`, ...VRAGEN.filter((q) => q.kort).map((q) => `**${q.kort}**\n${(antwoorden[q.id] || "").trim()}`)].join("\n\n");
-    const data = { rol: "Open sollicitatie", naam: antwoorden.naam, email: antwoorden.email, portfolio: antwoorden.portfolio, video: antwoorden.video || "", bericht, website: $("#website").value };
+    const data = { rol: "Open sollicitatie", naam: antwoorden.naam, email: antwoorden.email, portfolio: antwoorden.portfolio, video: "", bericht, website: $("#website").value };
     try {
-      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      // ClickUp weigert soms tijdelijk (limiet per minuut); de koppeling geeft dan 500 en er is niets opgeslagen. Daarom na een pauze opnieuw.
+      let res;
+      for (const pauze of [0, 12, 25, 35]) {
+        if (pauze) { knop.firstChild.textContent = "Nog even geduld "; await new Promise((r) => setTimeout(r, pauze * 1000)); }
+        res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        if (res.status !== 500) break;
+      }
       const r = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(r.error || "Versturen is niet gelukt.");
       try { localStorage.removeItem(OPSLAG); } catch {}
